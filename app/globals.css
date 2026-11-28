@@ -436,6 +436,22 @@ body {
   animation: cll-card-flash 1.2s ease;
 }
 
+/* Drill trainer: "New personal best!" pill and confetti burst over the timer pad. */
+@keyframes drill-pop {
+  0% { opacity: 0; transform: translateX(-50%) scale(0.6); }
+  12% { opacity: 1; transform: translateX(-50%) scale(1.08); }
+  20% { transform: translateX(-50%) scale(1); }
+  80% { opacity: 1; }
+  100% { opacity: 0; transform: translateX(-50%) scale(1); }
+}
+.drill-pop { animation: drill-pop 2.4s ease-out forwards; }
+
+@keyframes drill-confetti {
+  0% { transform: translate(0, 0) rotate(0); opacity: 1; }
+  100% { transform: translate(var(--x), var(--y)) rotate(var(--r)); opacity: 0; }
+}
+.drill-confetti { animation: drill-confetti 1.3s cubic-bezier(0.2, 0.7, 0.4, 1) forwards; }
+
 /* Cuber switcher sheet animation */
 @keyframes sheet-slide-up {
   from { transform: translateY(100%); }
@@ -458,6 +474,10 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
+  }
+
+  .drill-confetti {
+    display: none !important;
   }
 
   .event-sticker,

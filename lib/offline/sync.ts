@@ -110,3 +110,45 @@ async function flushOne(solve: PendingSolve): Promise<void> {
   });
   if (result.error) throw new Error(result.error);
 }
+
+/**
+ * Flush queued Trainer drill changes, oldest first so a delete can't overtake the save it undoes.
+ * Each resolves with `{ error }` rather than throwing, so the result is checked explicitly — a
+ * change rejected by the server must stay queued, not be dropped as if it had succeeded.
+ */
+export async function syncQueuedDrillChanges(): Promise<SyncResult> {
+  if (!navigator.onLine) return { synced: 0, failed: 0, errors: [] };
+
+  // Loaded on demand: this loop runs on first paint for everyone, and the drill code is only
+  // needed once someone has used the Trainer's 3x3 drills.
+  const [
+    { claimQueuedDrillChange, getQueuedDrillChanges, markQueuedDrillChangeFailed, removeQueuedDrillChange },
+    { deleteDrillSolve, upsertDrillSolve },
+  ] = await Promise.all([import("./drillSolveQueue"), import("@/lib/client/drillSolves")]);
+
+  const pending = await getQueuedDrillChanges({ dueOnly: true });
+  let synced = 0;
+  let failed = 0;
+  const errors: string[] = [];
+
+  for (const queued of pending) {
+    const claimed = await claimQueuedDrillChange(queued.id);
+    if (!claimed) continue;
+    try {
+      const { change } = claimed;
+      const result =
+        change.kind === "upsert"
+          ? await upsertDrillSolve(change.solve)
+          : await deleteDrillSolve(change.cuberId, change.id);
+      if (result.error) throw new Error(result.error);
+      await removeQueuedDrillChange(claimed.id);
+      synced++;
+    } catch (e) {
+      await markQueuedDrillChangeFailed(claimed.id, e);
+      failed++;
+      errors.push((e as Error).message);
+    }
+  }
+
+  return { synced, failed, errors };
+}

@@ -13,12 +13,10 @@ export interface CllCase {
   subcase?: string;
   sameCheck?: boolean;
   checkLabel?: "O" | "S" | "D";
-  imageRotate?: number;
   /** Turns the drawn top view clockwise, in degrees, to match the case picture. */
   viewRotate?: number;
   /** Steps the side colours round (F→R→B→L) for a picture drawn with another front colour. */
   viewColorTurn?: number;
-  image: string;
   solve: string;
 }
 
@@ -39,56 +37,57 @@ export interface CllCaseProgress {
   count: number;
   note: string;
   passed: boolean;
-  easy: boolean;
 }
 
 export interface CllTrainerProgress {
   globalTarget: number;
   spinFamilies: Record<string, boolean>;
   cases: Record<string, CllCaseProgress>;
+  /** 2 = Sune, Antisune and Pi numbered top to bottom in their groups. */
+  caseIds?: number;
 }
 
 export const CLL_CASES: CllCase[] = [
-  { id: "S1", family: "Sune", subcase: "diagonal", sameCheck: false, image: "/trainer/cll/sune-S1.png", solve: "R U R' U R U2 R'" },
-  { id: "S4", family: "Sune", subcase: "adjacent-right", sameCheck: false, image: "/trainer/cll/sune-S4.png", solve: "R U R' U' R' F R F' R U R' U R U2 R'" },
-  { id: "S3", family: "Sune", subcase: "adjacent-top", sameCheck: false, image: "/trainer/cll/sune-S3.png", solve: "F R' F' R U2 R U2 R'" },
-  { id: "S2", family: "Sune", subcase: "adjacent-right", sameCheck: true, image: "/trainer/cll/sune-S2.png", solve: "L' U2 L U2 L F' L' F" },
-  { id: "S5", family: "Sune", subcase: "adjacent-top", sameCheck: true, image: "/trainer/cll/sune-S5.png", solve: "L F' L' F L' U' L" },
-  { id: "S6", family: "Sune", subcase: "diagonal", sameCheck: true, imageRotate: 180, viewRotate: 180, image: "/trainer/cll/sune-S6.png", solve: "R U R' U R' F R F' R U2 R'" },
-  { id: "AS1", family: "Antisune", subcase: "diagonal", sameCheck: false, image: "/trainer/cll/antisune-AS1.png", solve: "L' U' L U' L' U2 L" },
-  { id: "AS2", family: "Antisune", subcase: "adjacent-left", sameCheck: false, image: "/trainer/cll/antisune-AS2.png", solve: "L' U' L U L F' L' F L' U' L U' L' U2 L" },
-  { id: "AS3", family: "Antisune", subcase: "adjacent-right", sameCheck: false, image: "/trainer/cll/antisune-AS3.png", solve: "F' L F L' U2 L' U2 L" },
-  { id: "AS4", family: "Antisune", subcase: "adjacent-left", sameCheck: true, image: "/trainer/cll/antisune-AS4.png", solve: "R U2 R' U2 R' F R F'" },
-  { id: "AS5", family: "Antisune", subcase: "adjacent-right", sameCheck: true, image: "/trainer/cll/antisune-AS5.png", solve: "R' F R F' R U R'" },
-  { id: "AS6", family: "Antisune", subcase: "diagonal", sameCheck: true, image: "/trainer/cll/antisune-AS6.png", solve: "R' U R U' R2 F R F' R U R' U' R" },
-  { id: "P1", family: "Pi", subcase: "bar-right", checkLabel: "O", image: "/trainer/cll/pi-P1.png", solve: "R U' R2 U R2 U R2 U' R" },
-  { id: "P2", family: "Pi", subcase: "diagonal-down", checkLabel: "D", image: "/trainer/cll/pi-P2.png", solve: "R' F2 R F' U2 R U' R' U' F" },
-  { id: "P3", family: "Pi", subcase: "two-diagonals", checkLabel: "S", imageRotate: -90, image: "/trainer/cll/pi-P3.png", solve: "U F R2 U' R2 U R2 U R2 F'" },
-  { id: "P4", family: "Pi", subcase: "diagonal-up", checkLabel: "D", image: "/trainer/cll/pi-P4.png", solve: "R U2 R' U' R U R' U2 R' F R F'" },
-  { id: "P5", family: "Pi", subcase: "two-bars", checkLabel: "O", image: "/trainer/cll/pi-P5.png", solve: "R U' R' F R' F R U R' F R" },
-  { id: "P6", family: "Pi", subcase: "bar-left", checkLabel: "S", imageRotate: 90, image: "/trainer/cll/pi-P6.png", solve: "U' R' U' R' F R F' R U' R' U2 R" },
-  { id: "U1", family: "U", subcase: "same", checkLabel: "S", image: "/trainer/cll/u-U1.png", solve: "R2 F2 R U R' F R2 U2 R' U' R" },
-  { id: "U2", family: "U", subcase: "same", checkLabel: "S", image: "/trainer/cll/u-U2.png", solve: "R U2 R U' R' F R' F2 U' F" },
-  { id: "U3", family: "U", subcase: "different", checkLabel: "D", image: "/trainer/cll/u-U3.png", solve: "R' U R' F R F' R U2 R' U R" },
-  { id: "U4", family: "U", subcase: "opposite", checkLabel: "O", image: "/trainer/cll/u-U4.png", solve: "F R' F' R U' R U' R' U2 R U' R'" },
-  { id: "U5", family: "U", subcase: "different", checkLabel: "D", image: "/trainer/cll/u-U5.png", solve: "R U' R2 F R F' R U R' U' R U R'" },
-  { id: "U6", family: "U", subcase: "opposite", checkLabel: "O", image: "/trainer/cll/u-U6.png", solve: "F R U R' U' F'" },
-  { id: "L1", family: "L", image: "/trainer/cll/l-L1.png", solve: "R' U R' U2 R U' R' U R U' R2" },
-  { id: "L2", family: "L", image: "/trainer/cll/l-L2.png", solve: "R U2 R2 F2 R U R' F2 R F'" },
-  { id: "L3", family: "L", image: "/trainer/cll/l-L3.png", solve: "R U2 R' F' R U2 R' U R' F2 R" },
-  { id: "L4", family: "L", image: "/trainer/cll/l-L4.png", solve: "F R' F' R U R U' R'" },
-  { id: "L5", family: "L", image: "/trainer/cll/l-L5.png", solve: "F R U' R' U' R U R' F'" },
-  { id: "L6", family: "L", image: "/trainer/cll/l-L6.png", solve: "R U2 R2 F R F' R U2 R'" },
-  { id: "T1", family: "T", image: "/trainer/cll/t-T1.png", solve: "R' U R U2 R2 F' R U' R' F2 R2" },
-  { id: "T2", family: "T", image: "/trainer/cll/t-T2.png", solve: "R' U R U2 R2 F R F' R" },
-  { id: "T3", family: "T", viewColorTurn: 3, image: "/trainer/cll/t-T3.png", solve: "L' U' L U L F' L' F" },
-  { id: "T4", family: "T", image: "/trainer/cll/t-T4.png", solve: "F R U R' U' R U' R' U' R U R' F'" },
-  { id: "T5", family: "T", image: "/trainer/cll/t-T5.png", solve: "R U R' U' R' F R F'" },
-  { id: "T6", family: "T", image: "/trainer/cll/t-T6.png", solve: "F U' R U2 R' U' F2 R U R'" },
-  { id: "H1", family: "H", image: "/trainer/cll/h-H1.png", solve: "R2 U2 R' U2 R2" },
-  { id: "H2", family: "H", image: "/trainer/cll/h-H2.png", solve: "F R2 U' R2 U' R2 U R2 F'" },
-  { id: "H3", family: "H", image: "/trainer/cll/h-H3.png", solve: "R U R' U R U L' U R' U' L" },
-  { id: "H4", family: "H", image: "/trainer/cll/h-H4.png", solve: "x' U2 R U2 R2 F2 R U2 x" },
+  { id: "S1", family: "Sune", subcase: "adjacent-right", sameCheck: false, solve: "R U R' U' R' F R F' R U R' U R U2 R'" },
+  { id: "S2", family: "Sune", subcase: "adjacent-right", sameCheck: true, solve: "L' U2 L U2 L F' L' F" },
+  { id: "S3", family: "Sune", subcase: "adjacent-top", sameCheck: false, solve: "F R' F' R U2 R U2 R'" },
+  { id: "S4", family: "Sune", subcase: "adjacent-top", sameCheck: true, solve: "L F' L' F L' U' L" },
+  { id: "S5", family: "Sune", subcase: "diagonal", sameCheck: false, solve: "R U R' U R U2 R'" },
+  { id: "S6", family: "Sune", subcase: "diagonal", sameCheck: true, viewRotate: 180, solve: "R U R' U R' F R F' R U2 R'" },
+  { id: "AS1", family: "Antisune", subcase: "adjacent-left", sameCheck: false, solve: "L' U' L U L F' L' F L' U' L U' L' U2 L" },
+  { id: "AS2", family: "Antisune", subcase: "adjacent-left", sameCheck: true, solve: "R U2 R' U2 R' F R F'" },
+  { id: "AS3", family: "Antisune", subcase: "adjacent-right", sameCheck: false, solve: "F' L F L' U2 L' U2 L" },
+  { id: "AS4", family: "Antisune", subcase: "adjacent-right", sameCheck: true, solve: "R' F R F' R U R'" },
+  { id: "AS5", family: "Antisune", subcase: "diagonal", sameCheck: false, solve: "L' U' L U' L' U2 L" },
+  { id: "AS6", family: "Antisune", subcase: "diagonal", sameCheck: true, solve: "R' U R U' R2 F R F' R U R' U' R" },
+  { id: "P1", family: "Pi", subcase: "two-bars", checkLabel: "O", solve: "R U' R' F R' F R U R' F R" },
+  { id: "P2", family: "Pi", subcase: "bar-left", checkLabel: "S", solve: "U' R' U' R' F R F' R U' R' U2 R" },
+  { id: "P3", family: "Pi", subcase: "bar-right", checkLabel: "O", solve: "R U' R2 U R2 U R2 U' R" },
+  { id: "P4", family: "Pi", subcase: "two-diagonals", checkLabel: "S", solve: "U F R2 U' R2 U R2 U R2 F'" },
+  { id: "P5", family: "Pi", subcase: "diagonal-down", checkLabel: "D", solve: "R' F2 R F' U2 R U' R' U' F" },
+  { id: "P6", family: "Pi", subcase: "diagonal-up", checkLabel: "D", solve: "R U2 R' U' R U R' U2 R' F R F'" },
+  { id: "U1", family: "U", checkLabel: "S", solve: "R2 F2 R U R' F R2 U2 R' U' R" },
+  { id: "U2", family: "U", checkLabel: "S", solve: "R U2 R U' R' F R' F2 U' F" },
+  { id: "U3", family: "U", checkLabel: "D", solve: "R' U R' F R F' R U2 R' U R" },
+  { id: "U4", family: "U", checkLabel: "O", solve: "F R' F' R U' R U' R' U2 R U' R'" },
+  { id: "U5", family: "U", checkLabel: "D", solve: "R U' R2 F R F' R U R' U' R U R'" },
+  { id: "U6", family: "U", checkLabel: "O", solve: "F R U R' U' F'" },
+  { id: "L1", family: "L", solve: "R' U R' U2 R U' R' U R U' R2" },
+  { id: "L2", family: "L", solve: "R U2 R2 F2 R U R' F2 R F'" },
+  { id: "L3", family: "L", solve: "R U2 R' F' R U2 R' U R' F2 R" },
+  { id: "L4", family: "L", solve: "F R' F' R U R U' R'" },
+  { id: "L5", family: "L", solve: "F R U' R' U' R U R' F'" },
+  { id: "L6", family: "L", solve: "R U2 R2 F R F' R U2 R'" },
+  { id: "T1", family: "T", solve: "R' U R U2 R2 F' R U' R' F2 R2" },
+  { id: "T2", family: "T", solve: "R' U R U2 R2 F R F' R" },
+  { id: "T3", family: "T", viewColorTurn: 3, solve: "L' U' L U L F' L' F" },
+  { id: "T4", family: "T", solve: "F R U R' U' R U' R' U' R U R' F'" },
+  { id: "T5", family: "T", solve: "R U R' U' R' F R F'" },
+  { id: "T6", family: "T", solve: "F U' R U2 R' U' F2 R U R'" },
+  { id: "H1", family: "H", solve: "R2 U2 R' U2 R2" },
+  { id: "H2", family: "H", solve: "F R2 U' R2 U' R2 U R2 F'" },
+  { id: "H3", family: "H", solve: "R U R' U R U L' U R' U' L" },
+  { id: "H4", family: "H", solve: "x' U2 R U2 R2 F2 R U2 x" },
 ];
 
 export const CLL_FAMILIES: CllFamily[] = ["Sune", "Antisune", "Pi", "U", "L", "T", "H"];
@@ -97,7 +96,6 @@ export const SUBCASE_ORDER: Partial<Record<CllFamily, string[]>> = {
   Antisune: ["adjacent-left", "adjacent-right", "diagonal"],
   Sune: ["adjacent-right", "adjacent-top", "diagonal"],
   Pi: ["two-bars", "bar-left", "bar-right", "two-diagonals", "diagonal-down", "diagonal-up"],
-  U: ["opposite", "same", "different"],
 };
 
 export const SUBCASE_INFO: Partial<Record<CllFamily, Record<string, CllSubcaseInfo>>> = {
@@ -174,44 +172,16 @@ export const SUBCASE_INFO: Partial<Record<CllFamily, Record<string, CllSubcaseIn
       } satisfies CllSubcaseInfo,
     ]),
   ),
-  U: {
-    opposite: {
-      title: "Right-top / right-bottom opposite",
-      oppositeCorners: [],
-      checkStickers: [
-        { corner: "tr", edge: "right" },
-        { corner: "br", edge: "right" },
-      ],
-    },
-    same: {
-      title: "Right-top / right-bottom same",
-      oppositeCorners: [],
-      checkStickers: [
-        { corner: "tr", edge: "right" },
-        { corner: "br", edge: "right" },
-      ],
-    },
-    different: {
-      title: "Right-top / right-bottom not opposite",
-      oppositeCorners: [],
-      checkStickers: [
-        { corner: "tr", edge: "right" },
-        { corner: "br", edge: "right" },
-      ],
-    },
-  },
 };
 
 const DIAGRAM_CELL = 20;
 const DIAGRAM_GAP = 0.4;
 const DIAGRAM_PAD = 6;
-const TAB_SIZE = 18;
 
 export const DIAGRAM = {
   cell: DIAGRAM_CELL,
   gap: DIAGRAM_GAP,
   pad: DIAGRAM_PAD,
-  tab: TAB_SIZE,
   cornerPos: {
     tl: { x: 0, y: 0 },
     tr: { x: DIAGRAM_CELL + DIAGRAM_GAP, y: 0 },
@@ -219,12 +189,10 @@ export const DIAGRAM = {
     br: { x: DIAGRAM_CELL + DIAGRAM_GAP, y: DIAGRAM_CELL + DIAGRAM_GAP },
   } satisfies Record<CllCorner, { x: number; y: number }>,
   size: DIAGRAM_PAD * 2 + DIAGRAM_CELL * 2 + DIAGRAM_GAP,
-  cardOffset: DIAGRAM_PAD + TAB_SIZE,
-  cardSize: (DIAGRAM_PAD + TAB_SIZE) * 2 + DIAGRAM_CELL * 2 + DIAGRAM_GAP,
 };
 
 function emptyCaseProgress(): CllCaseProgress {
-  return { count: 0, note: "", passed: false, easy: false };
+  return { count: 0, note: "", passed: false };
 }
 
 export function emptyProgress(): CllTrainerProgress {
@@ -232,8 +200,21 @@ export function emptyProgress(): CllTrainerProgress {
     globalTarget: DEFAULT_TARGET,
     spinFamilies: Object.fromEntries(CLL_FAMILIES.map((family) => [family, true])),
     cases: Object.fromEntries(CLL_CASES.map((cubeCase) => [cubeCase.id, emptyCaseProgress()])),
+    caseIds: CASE_IDS_VERSION,
   };
 }
+
+const CASE_IDS_VERSION = 2;
+
+/**
+ * Sune, Antisune and Pi were renumbered to read top to bottom in their groups. Progress saved
+ * before that (no `caseIds`) is keyed by the old names; this is the old name of each new one.
+ */
+const PREVIOUS_ID: Record<string, string> = {
+  S1: "S4", S2: "S2", S3: "S3", S4: "S5", S5: "S1", S6: "S6",
+  AS1: "AS2", AS2: "AS4", AS3: "AS3", AS4: "AS5", AS5: "AS1", AS6: "AS6",
+  P1: "P5", P2: "P6", P3: "P1", P4: "P3", P5: "P2", P6: "P4",
+};
 
 function asRecord(value: unknown): Record<string, unknown> | null {
   return value !== null && typeof value === "object" && !Array.isArray(value)
@@ -247,7 +228,6 @@ function parseCaseProgress(value: unknown): CllCaseProgress {
     count: Math.max(0, Number(row?.count) || 0),
     note: typeof row?.note === "string" ? row.note.slice(0, NOTE_MAX_LENGTH) : "",
     passed: row?.passed === true,
-    easy: row?.easy === true,
   };
 }
 
@@ -258,9 +238,11 @@ export function normalizeProgress(raw: unknown): CllTrainerProgress {
 
   const nestedCases = asRecord(saved.cases);
   const source = nestedCases ?? saved;
+  const renumbered = saved.caseIds === CASE_IDS_VERSION;
   for (const cubeCase of CLL_CASES) {
-    const legacyId = cubeCase.id.replace(/^AS/, "A");
-    const row = source[cubeCase.id] ?? (legacyId !== cubeCase.id ? source[legacyId] : undefined);
+    const savedId = renumbered ? cubeCase.id : (PREVIOUS_ID[cubeCase.id] ?? cubeCase.id);
+    const legacyId = savedId.replace(/^AS/, "A");
+    const row = source[savedId] ?? (legacyId !== savedId ? source[legacyId] : undefined);
     if (row) base.cases[cubeCase.id] = parseCaseProgress(row);
   }
 
@@ -307,12 +289,6 @@ export function progressPercent(count: number, target: number): number {
   return Math.min(100, Math.round((count / Math.max(1, target)) * 100));
 }
 
-export function familyUsesOppositeCorners(family: string): boolean {
-  const info = SUBCASE_INFO[family as CllFamily];
-  if (!info) return false;
-  return Object.values(info).some((entry) => entry.oppositeCorners.length > 0);
-}
-
 export function checkLabelFor(cubeCase: CllCase): string {
   return cubeCase.checkLabel ?? (cubeCase.sameCheck ? "S" : "O");
 }
@@ -320,16 +296,14 @@ export function checkLabelFor(cubeCase: CllCase): string {
 export function filteredCases(
   progress: CllTrainerProgress,
   family: string,
-  onlyIncomplete: boolean,
-  onlyEasy: boolean
+  onlyIncomplete: boolean
 ): CllCase[] {
   const target = globalTarget(progress);
   return CLL_CASES.filter((cubeCase) => {
     const entry = caseProgress(progress, cubeCase.id);
     const matchesFamily = family === "all" || cubeCase.family === family;
     const matchesProgress = !onlyIncomplete || entry.count < target;
-    const matchesEasy = !onlyEasy || entry.easy;
-    return matchesFamily && matchesProgress && matchesEasy;
+    return matchesFamily && matchesProgress;
   });
 }
 

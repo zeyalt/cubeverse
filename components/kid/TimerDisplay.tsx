@@ -24,6 +24,8 @@ interface TimerDisplayProps {
   penalty: Penalty;
   /** The stopped solve's time. Ignored while running. */
   finalCs: number;
+  /** False for timers with no inspection: holding shows 0.00 rather than a countdown. */
+  inspection?: boolean;
 }
 
 /**
@@ -39,7 +41,7 @@ interface TimerDisplayProps {
  * the stopped display has to react to penalty toggles.
  */
 export const TimerDisplay = forwardRef<TimerDisplayHandle, TimerDisplayProps>(
-  function TimerDisplay({ phase, inspSec, penalty, finalCs }, ref) {
+  function TimerDisplay({ phase, inspSec, penalty, finalCs, inspection = true }, ref) {
     const nodeRef = useRef<HTMLParagraphElement>(null);
 
     useImperativeHandle(ref, () => ({
@@ -52,7 +54,9 @@ export const TimerDisplay = forwardRef<TimerDisplayHandle, TimerDisplayProps>(
     }), []);
 
     let text: string;
-    if (phase === "inspecting" || phase === "holding" || phase === "ready") {
+    if (!inspection && (phase === "holding" || phase === "ready")) {
+      text = "0.00";
+    } else if (phase === "inspecting" || phase === "holding" || phase === "ready") {
       text = inspSec > 0 ? String(inspSec) : "+2";
     } else if (phase === "stopped") {
       text =

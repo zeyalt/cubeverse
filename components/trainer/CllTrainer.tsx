@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Settings, Sparkles, X } from "lucide-react";
-import { EventIcon } from "@/components/kid/EventIcon";
 import { CllCaseCard } from "@/components/trainer/CllCaseCard";
 import { CllSubcaseDiagram } from "@/components/trainer/CllDiagrams";
 import { saveTrainerProgress } from "@/lib/client/actions";
@@ -166,14 +165,7 @@ export function CllTrainer({ data }: CllTrainerProps) {
 
   return (
     <div className="px-3 pt-2 pb-4">
-      <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <p className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-token-muted">
-            <EventIcon event="222" className="text-sm" />
-            2×2 cube
-          </p>
-          <h1 className="font-display text-2xl font-extrabold tracking-tight text-token">CLL Trainer</h1>
-        </div>
+      <div className="mb-4 flex justify-end">
         <div className="flex gap-2">
           <button
             type="button"

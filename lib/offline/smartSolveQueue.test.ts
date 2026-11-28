@@ -38,6 +38,7 @@ const recordSmartSolve =
   vi.fn<(input: SmartSolveInput) => Promise<SaveResult>>(async () => ({ id: "saved", error: null }));
 vi.mock("@/lib/client/smartSolves", () => ({ recordSmartSolve: (i: SmartSolveInput) => recordSmartSolve(i) }));
 vi.mock("@/lib/client/actions", () => ({ recordSolve: vi.fn() }));
+vi.mock("@/lib/client/drillSolves", () => ({ upsertDrillSolve: vi.fn(), deleteDrillSolve: vi.fn() }));
 vi.mock("./queue", () => ({
   getPendingSolves: vi.fn(async () => []),
   claimPendingSolve: vi.fn(),

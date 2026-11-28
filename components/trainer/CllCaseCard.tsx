@@ -1,6 +1,6 @@
 "use client";
 
-import { Pencil, Star, StickyNote } from "lucide-react";
+import { Pencil, StickyNote } from "lucide-react";
 import { CllTopViewDiagram } from "./CllDiagrams";
 import {
   PASS_HOLD_MS,
@@ -19,7 +19,6 @@ interface CllCaseCardProps {
   flashing: boolean;
   onPlus: () => void;
   onMinus: () => void;
-  onToggleEasy: () => void;
   onTogglePassed: () => void;
   onEditNote: () => void;
 }
@@ -30,7 +29,6 @@ export function CllCaseCard({
   flashing,
   onPlus,
   onMinus,
-  onToggleEasy,
   onTogglePassed,
   onEditNote,
 }: CllCaseCardProps) {
@@ -44,25 +42,12 @@ export function CllCaseCard({
       data-case-id={cubeCase.id}
       className={`surface relative overflow-hidden p-3.5 ${done ? "border-[#009B48]/50" : ""} ${
         entry.passed ? "border-[#009B48]" : ""
-      } ${entry.easy && !entry.passed ? "border-[#FFD500]/50" : ""} ${flashing ? "cll-card-flash" : ""}`}
+      } ${flashing ? "cll-card-flash" : ""}`}
     >
       <PassHoldButton passed={entry.passed} caseId={cubeCase.id} onToggle={onTogglePassed} />
 
-      <div className="mb-3 flex items-center justify-between gap-2 pr-11">
+      <div className="mb-3 flex min-h-10 items-center pr-11">
         <h3 className="font-display text-lg font-extrabold text-token">{cubeCase.id}</h3>
-        <button
-          type="button"
-          onClick={onToggleEasy}
-          aria-pressed={entry.easy}
-          className={`inline-flex min-h-10 items-center gap-1 rounded-full border px-3 py-1 text-[10px] font-bold uppercase tracking-wide [touch-action:manipulation] ${
-            entry.easy
-              ? "border-[#FFD500] bg-[#FFD500] text-[#1A1208]"
-              : "border-token text-token-muted"
-          }`}
-        >
-          <Star className={`size-3 ${entry.easy ? "fill-current" : ""}`} />
-          Easy
-        </button>
       </div>
 
       <div className="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:grid-cols-[9rem_minmax(0,1fr)] gap-3">

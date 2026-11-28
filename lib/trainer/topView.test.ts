@@ -2,10 +2,10 @@ import { describe, expect, it } from "vitest";
 import { CLL_CASES, SUBCASE_INFO, checkLabelFor } from "./cll";
 import { TOP_VIEW_SHADES as C, caseTopView } from "./topView";
 
-/** Read off each case picture (public/trainer/cll), as shown on the card. */
+/** Read off the original case pictures (since removed), as they were shown on the card. */
 const Y = C.D, G = C.F, B = C.B, R = C.R, O = C.L;
 const PICTURES: Record<string, [string[], string[], string[], string[], string[]]> = {
-  P5: [[O, R, O, R], [B, Y], [G, Y], [Y, Y], [G, B]],
+  P1: [[O, R, O, R], [B, Y], [G, Y], [Y, Y], [G, B]],
   S6: [[B, R, Y, G], [Y, B], [O, Y], [O, G], [Y, R]],
   T3: [[Y, R, Y, B], [G, Y], [R, Y], [O, B], [G, O]],
   H4: [[B, B, G, G], [Y, Y], [Y, Y], [O, O], [R, R]],

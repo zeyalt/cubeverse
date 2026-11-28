@@ -183,7 +183,8 @@ export async function deleteCuber(cuberId: string) {
 export async function saveTrainerProgress(
   cuberId: string,
   trainerKey: string,
-  progress: CllTrainerProgress
+  // CLL progress, or the drill trainer's targets record: any JSON object per (cuber, key).
+  progress: CllTrainerProgress | Record<string, unknown>
 ) {
   try {
     const { db, ownerId } = await requireUser();

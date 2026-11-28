@@ -2,7 +2,7 @@
 
 import { useMemo, useSyncExternalStore } from "react";
 import { getPendingSolves, type PendingSolve } from "./queue";
-import { syncPendingSolves, syncQueuedSmartSolves } from "./sync";
+import { syncPendingSolves, syncQueuedDrillChanges, syncQueuedSmartSolves } from "./sync";
 
 /**
  * Single owner of the offline-solve flush loop.
@@ -32,6 +32,16 @@ let state: SyncState = { pendingSolves: [], syncing: false };
 const listeners = new Set<() => void>();
 
 let inFlight: Promise<void> | null = null;
+
+/**
+ * Told whenever a flush finishes, however it was started (a save, the poll, coming back online).
+ * Stores that show their own "waiting to sync" marks use it to clear them.
+ */
+const settledListeners = new Set<() => void>();
+export function onSyncSettled(listener: () => void): () => void {
+  settledListeners.add(listener);
+  return () => void settledListeners.delete(listener);
+}
 let poll: ReturnType<typeof setInterval> | null = null;
 
 function emit() {
@@ -67,10 +77,10 @@ export function syncNow(): Promise<void> {
   if (typeof navigator !== "undefined" && !navigator.onLine) return Promise.resolve();
 
   setState({ syncing: true });
-  // Both queues flush on the one loop, so a smart solve queued offline reaches the server on the
+  // All queues (practice, smart and Trainer drill solves) flush on the one loop, so a smart solve queued offline reaches the server on the
   // same "online" event as a practice solve. `allSettled`, not `all`: one queue failing must not
   // leave the other unflushed.
-  inFlight = Promise.allSettled([syncPendingSolves(), syncQueuedSmartSolves()])
+  inFlight = Promise.allSettled([syncPendingSolves(), syncQueuedSmartSolves(), syncQueuedDrillChanges()])
     .then((outcomes) => {
       const result = outcomes.reduce(
         (acc, outcome) =>
@@ -96,6 +106,7 @@ export function syncNow(): Promise<void> {
       inFlight = null;
       setState({ syncing: false });
       await refreshCount();
+      for (const listener of [...settledListeners]) listener();
     });
 
   return inFlight;
