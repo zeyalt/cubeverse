@@ -37,7 +37,7 @@ export function KidTrainerTab({ data }: KidTrainerTabProps) {
   const [progress, setProgress] = useState(
     () => rememberedProgress(data.cuberId) ?? data.progress
   );
-  const [activeFamily, setActiveFamily] = useState("Antisune");
+  const [activeFamily, setActiveFamily] = useState("Sune");
   const [onlyIncomplete, setOnlyIncomplete] = useState(false);
   const [onlyEasy, setOnlyEasy] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
@@ -215,7 +215,7 @@ export function KidTrainerTab({ data }: KidTrainerTabProps) {
 
       <section className="mb-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between" aria-label="Filters">
         <div className="flex flex-wrap gap-1" role="group" aria-label="Case family">
-          {[...CLL_FAMILIES, "all" as const].map((family) => {
+          {["all" as const, ...CLL_FAMILIES].map((family) => {
             const active = family === activeFamily;
             return (
               <button
@@ -288,7 +288,7 @@ export function KidTrainerTab({ data }: KidTrainerTabProps) {
               <div key={subcase} className="col-span-full contents">
                 {info && (
                   <div className="col-span-full flex items-center gap-3 pt-2 first:pt-0">
-                    <CllSubcaseDiagram info={info} />
+                    {!info.plainHeading && <CllSubcaseDiagram info={info} />}
                     <h2 className="font-display text-base font-bold text-token">{info.title}</h2>
                   </div>
                 )}
@@ -414,13 +414,14 @@ export function KidTrainerTab({ data }: KidTrainerTabProps) {
             </div>
             <label className="grid gap-1.5 text-xs font-bold text-token-muted">
               Note (max {NOTE_MAX_LENGTH} characters)
-              <input
+              <textarea
+                rows={4}
                 value={noteDraft}
                 maxLength={NOTE_MAX_LENGTH}
                 onChange={(event) => setNoteDraft(event.target.value)}
                 placeholder="e.g. right sledgehammer"
                 autoFocus
-                className="min-h-11 rounded-lg border border-token bg-surface px-3 text-sm font-semibold text-token placeholder:text-token-muted focus:border-token-strong focus:outline-none"
+                className="resize-none rounded-lg border border-token bg-surface px-3 py-2 text-sm font-semibold text-token placeholder:text-token-muted focus:border-token-strong focus:outline-none"
               />
             </label>
             <div className="mt-4 flex justify-end gap-2">

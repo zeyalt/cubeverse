@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
 import {
   CLL_CASES,
+  NOTE_MAX_LENGTH,
+  SUBCASE_INFO,
+  SUBCASE_ORDER,
   filteredCases,
   invertMove,
   normalizeProgress,
@@ -32,18 +35,26 @@ describe("normalizeProgress", () => {
     const progress = normalizeProgress({
       globalTarget: 400,
       spinFamilies: { Sune: false },
-      cases: { S1: { count: 4, note: "sledgehammer extra long note", passed: true, easy: true } },
+      cases: { S1: { count: 4, note: "x".repeat(NOTE_MAX_LENGTH + 5), passed: true, easy: true } },
     });
     expect(progress.globalTarget).toBe(200);
     expect(progress.spinFamilies.Sune).toBe(false);
     expect(progress.cases.S1.count).toBe(4);
     expect(progress.cases.S1.passed).toBe(true);
-    expect(progress.cases.S1.note.length).toBeLessThanOrEqual(20);
+    expect(progress.cases.S1.note.length).toBe(NOTE_MAX_LENGTH);
   });
 
   it("accepts the standalone trainer's flat A1 aliases", () => {
     const progress = normalizeProgress({ A1: { count: 2, note: "", passed: false, easy: false } });
     expect(progress.cases.AS1.count).toBe(2);
+  });
+});
+
+describe("Pi categories", () => {
+  it("orders the cases by bar / diagonal pattern, each with a heading", () => {
+    const order = SUBCASE_ORDER.Pi!.map((key) => CLL_CASES.find((row) => row.family === "Pi" && row.subcase === key)?.id);
+    expect(order).toEqual(["P5", "P6", "P1", "P3", "P2", "P4"]);
+    expect(SUBCASE_ORDER.Pi!.every((key) => SUBCASE_INFO.Pi?.[key]?.title)).toBe(true);
   });
 });
 

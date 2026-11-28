@@ -1,7 +1,7 @@
 "use client";
 
-import { Star } from "lucide-react";
-import { CllCaseCheckDiagram, CllCaseDiagram } from "./CllDiagrams";
+import { Pencil, Star, StickyNote } from "lucide-react";
+import { CllTopViewDiagram } from "./CllDiagrams";
 import {
   PASS_HOLD_MS,
   SUBCASE_INFO,
@@ -65,35 +65,30 @@ export function CllCaseCard({
         </button>
       </div>
 
-      {subcaseInfo ? (
-        <div className="grid grid-cols-[2fr_3fr] gap-x-3 gap-y-2">
-          <div className="rounded-lg border border-token bg-surface p-0.5">
-            <CllCaseCheckDiagram cubeCase={cubeCase} info={subcaseInfo} />
-          </div>
-          <AlgBlock label="Set up" algorithm={reverseAlgorithm(cubeCase.solve)} />
-          <CllCaseDiagram cubeCase={cubeCase} />
-          <AlgBlock
-            label="Solve it"
-            algorithm={cubeCase.solve}
-            note={entry.note}
-            onEditNote={onEditNote}
-          />
+      <div className="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:grid-cols-[9rem_minmax(0,1fr)] gap-3">
+        {/* Sune / Antisune: the O / S check letters sit on the stickers they refer to. */}
+        <CllTopViewDiagram
+          cubeCase={cubeCase}
+          info={subcaseInfo?.oppositeCorners.length ? subcaseInfo : undefined}
+        />
+        <div className="flex min-w-0 flex-col gap-2">
+          <AlgBlock className="flex-1" label="Set up" algorithm={reverseAlgorithm(cubeCase.solve)} />
+          <AlgBlock className="flex-1" label="Solve it" algorithm={cubeCase.solve}>
+            <button
+              type="button"
+              onClick={onEditNote}
+              aria-label={entry.note ? `Edit note for ${cubeCase.id}: ${entry.note}` : `Add a note for ${cubeCase.id}`}
+              className={`mt-2 flex min-h-10 w-full cursor-pointer items-center gap-2 rounded-md border px-2.5 py-1.5 text-left text-xs font-semibold [touch-action:manipulation] ${
+                entry.note ? "border-token bg-surface text-token" : "border-dashed border-token-strong text-token"
+              }`}
+            >
+              <StickyNote className="size-3.5 shrink-0 text-token-muted" />
+              <span className="min-w-0 flex-1 whitespace-pre-wrap break-words leading-snug">{entry.note || "Add note"}</span>
+              {entry.note && <Pencil className="size-3.5 shrink-0 text-token-muted" />}
+            </button>
+          </AlgBlock>
         </div>
-      ) : (
-        <div className="grid grid-cols-[2fr_3fr] gap-3">
-          <CllCaseDiagram cubeCase={cubeCase} />
-          <div className="flex min-w-0 flex-col gap-2">
-            <AlgBlock className="flex-1" label="Set up" algorithm={reverseAlgorithm(cubeCase.solve)} />
-            <AlgBlock
-              className="flex-1"
-              label="Solve it"
-              algorithm={cubeCase.solve}
-              note={entry.note}
-              onEditNote={onEditNote}
-            />
-          </div>
-        </div>
-      )}
+      </div>
 
       <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-surface-strong">
         <div
@@ -131,35 +126,19 @@ export function CllCaseCard({
 function AlgBlock({
   label,
   algorithm,
-  note,
-  onEditNote,
   className,
+  children,
 }: {
   label: string;
   algorithm: string;
-  note?: string;
-  onEditNote?: () => void;
   className?: string;
+  children?: React.ReactNode;
 }) {
   return (
-    <div className={`flex h-full min-h-0 flex-col justify-center rounded-lg bg-surface-strong px-2.5 py-2 ${className ?? ""}`}>
-      <div className="mb-1 flex items-center justify-between gap-2">
-        <span className="text-[10px] font-bold uppercase tracking-wider text-token-muted">{label}</span>
-        {onEditNote && (
-          <button
-            type="button"
-            onClick={onEditNote}
-            className={`max-w-[55%] truncate rounded-full border px-2.5 py-1.5 text-[10px] font-bold [touch-action:manipulation] ${
-              note
-                ? "border-[#0046AD]/40 bg-[#0046AD]/15 text-[#8BB6FF]"
-                : "border-dashed border-token text-token-muted"
-            }`}
-          >
-            {note || "+ note"}
-          </button>
-        )}
-      </div>
+    <div className={`flex flex-col justify-center rounded-lg bg-surface-strong px-2.5 py-2 ${className ?? ""}`}>
+      <span className="mb-1 text-[10px] font-bold uppercase tracking-wider text-token-muted">{label}</span>
       <code className="block font-mono text-[13px] font-semibold leading-snug text-token">{algorithm}</code>
+      {children}
     </div>
   );
 }
