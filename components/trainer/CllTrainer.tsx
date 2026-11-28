@@ -165,27 +165,6 @@ export function CllTrainer({ data }: CllTrainerProps) {
 
   return (
     <div className="px-3 pt-2 pb-4">
-      <div className="mb-4 flex justify-end">
-        <div className="flex gap-2">
-          <button
-            type="button"
-            onClick={() => setSettingsOpen(true)}
-            className="btn-neutral inline-flex min-h-11 items-center gap-1.5 px-3 text-sm [touch-action:manipulation]"
-          >
-            <Settings className="size-4" />
-            Settings
-          </button>
-          <button
-            type="button"
-            onClick={surpriseSpin}
-            className="btn-accent inline-flex min-h-11 items-center gap-1.5 px-3 text-sm [touch-action:manipulation]"
-          >
-            <Sparkles className="size-4" />
-            Surprise spin
-          </button>
-        </div>
-      </div>
-
       <section className="mb-4 grid grid-cols-3 gap-2" aria-label="Practice overview">
         <Metric value={String(passed)} label="algs certified pass" />
         <Metric value={`${progressPercent(passed, total)}%`} label="% certified pass" />
@@ -224,7 +203,7 @@ export function CllTrainer({ data }: CllTrainerProps) {
             );
           })}
         </div>
-        <div className="flex flex-wrap gap-x-4 gap-y-2">
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
           <label className="flex min-h-9 items-center gap-2 text-sm font-semibold text-token">
             <input
               type="checkbox"
@@ -234,6 +213,24 @@ export function CllTrainer({ data }: CllTrainerProps) {
             />
             Only unfinished
           </label>
+          <div className="flex gap-1.5">
+            <button
+              type="button"
+              onClick={surpriseSpin}
+              className="btn-accent inline-flex min-h-9 items-center gap-1 px-2.5 text-xs [touch-action:manipulation]"
+            >
+              <Sparkles className="size-3.5" />
+              Surprise spin
+            </button>
+            <button
+              type="button"
+              onClick={() => setSettingsOpen(true)}
+              className="btn-neutral inline-flex min-h-9 items-center gap-1 px-2.5 text-xs [touch-action:manipulation]"
+            >
+              <Settings className="size-3.5" />
+              Settings
+            </button>
+          </div>
         </div>
       </section>
 

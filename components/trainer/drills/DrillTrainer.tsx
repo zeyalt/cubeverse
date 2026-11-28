@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Shuffle, Trash2, X } from "lucide-react";
+import { Shuffle, Trash2 } from "lucide-react";
 import { TimerDisplay, type TimerDisplayHandle } from "@/components/kid/TimerDisplay";
-import { formatCs, parseToCs } from "@/lib/cubing";
+import { formatCs } from "@/lib/cubing";
 import { useHoldTimer } from "@/lib/useHoldTimer";
 import {
   addDrillSolve,
@@ -17,7 +17,6 @@ import {
   DRILL_BY_ID,
   dayLabel,
   drillStats,
-  effective,
   isDrillId,
   localDate,
   partsTarget,
@@ -90,7 +89,7 @@ export function DrillTrainer({ cuberId, eventId }: { cuberId: string; eventId: D
 
   return (
     <div className="px-3 pt-2 pb-6">
-      <div id="drill-trainer-top" className="mb-2 flex scroll-mt-4 justify-end">
+      <div id="drill-trainer-top" className="scroll-mt-4">
         <SyncNote pending={store.pending.size} error={store.error} loading={store.loading} />
       </div>
 
@@ -119,6 +118,7 @@ export function DrillTrainer({ cuberId, eventId }: { cuberId: string; eventId: D
 
       <section className="grid gap-4 md:grid-cols-[minmax(0,1.7fr)_minmax(18rem,1fr)]" aria-label={`${def.name} timer`}>
         <div className="flex min-w-0 flex-col gap-3">
+          <p className="text-sm text-token-muted">{def.hint}</p>
           {drill === "pll" && <PllOrder order={pllOrder} onShuffle={() => setPllOrder(shufflePll())} disabled={busy} />}
 
           <div
@@ -167,20 +167,16 @@ export function DrillTrainer({ cuberId, eventId }: { cuberId: string; eventId: D
             {celebration && <Celebration key={celebration.id} text={celebration.text} />}
           </div>
 
-          <div className="flex items-start justify-between gap-3">
-            <p className="text-sm text-token-muted">{def.hint}</p>
-            {last && !busy && (
-              <button
-                type="button"
-                onClick={() => deleteDrillSolve(last.id)}
-                className="btn-neutral inline-flex min-h-10 shrink-0 items-center gap-1.5 px-3 text-sm [touch-action:manipulation]"
-              >
-                <Trash2 className="size-4" />
-                Delete last solve
-              </button>
-            )}
-          </div>
-          <TodayTimes solves={todays} />
+          {last && !busy && (
+            <button
+              type="button"
+              onClick={() => deleteDrillSolve(last.id)}
+              className="btn-neutral inline-flex min-h-10 items-center gap-1.5 self-end px-3 text-sm [touch-action:manipulation]"
+            >
+              <Trash2 className="size-4" />
+              Delete last solve
+            </button>
+          )}
         </div>
 
         <aside className="flex min-w-0 flex-col gap-3">
@@ -191,7 +187,6 @@ export function DrillTrainer({ cuberId, eventId }: { cuberId: string; eventId: D
             onTarget={(cs) => setDrillTarget(eventId, drill, cs)}
             targetError={store.targetError}
           />
-          <ManualEntry onAdd={record} />
         </aside>
       </section>
 
@@ -208,9 +203,10 @@ function SyncNote({ pending, error, loading }: { pending: number; error: string 
       ? `${pending} solve${pending === 1 ? "" : "s"} waiting to sync`
       : error
         ? "Offline: showing the saved copy"
-        : "All solves saved";
+        : null;
+  if (!text) return null;
   return (
-    <p className="text-xs font-semibold text-token-muted" role="status">
+    <p className="mb-2 text-right text-xs font-semibold text-token-muted" role="status">
       {text}
     </p>
   );
@@ -279,38 +275,6 @@ function Celebration({ text }: { text: string }) {
             } as React.CSSProperties
           }
         />
-      ))}
-    </div>
-  );
-}
-
-/** Today's times, oldest first; each can be deleted, for the accidental tap that started the clock. */
-function TodayTimes({ solves }: { solves: DrillSolve[] }) {
-  if (!solves.length) return null;
-  const times = solves.map(effective);
-  const ok = times.filter((t) => t >= 0);
-  const best = ok.length ? Math.min(...ok) : null;
-  return (
-    <div className="flex flex-wrap items-center gap-1.5 text-sm">
-      <span className="text-token-muted">Today:</span>
-      {solves.map((s, i) => (
-        <span
-          key={s.id}
-          className={`inline-flex items-center rounded-lg bg-surface-strong pl-2.5 font-mono-time tabular-nums text-token ${
-            times[i] === best ? "outline-2 outline-[var(--kid-accent)]" : ""
-          }`}
-        >
-          {formatCs(times[i])}
-          {s.penalty === "plus2" ? "+" : ""}
-          <button
-            type="button"
-            onClick={() => deleteDrillSolve(s.id)}
-            aria-label={`Delete ${formatCs(times[i])}`}
-            className="grid size-9 cursor-pointer place-items-center text-token-muted hover:text-token [touch-action:manipulation]"
-          >
-            <X className="size-3.5" />
-          </button>
-        </span>
       ))}
     </div>
   );
@@ -398,41 +362,5 @@ function TargetTile({
         </small>
       )}
     </label>
-  );
-}
-
-function ManualEntry({ onAdd }: { onAdd: (cs: number) => void }) {
-  const [text, setText] = useState("");
-  const [error, setError] = useState<string | null>(null);
-  return (
-    <form
-      className="flex flex-col gap-1"
-      onSubmit={(e) => {
-        e.preventDefault();
-        const cs = /^\d+([.,]\d+)?$|^\d+:\d{1,2}([.,]\d+)?$/.test(text.trim()) ? parseToCs(text.replace(",", ".")) : NaN;
-        if (Number.isFinite(cs) && cs > 0 && cs < 60_000) {
-          onAdd(cs);
-          setText("");
-          setError(null);
-        } else {
-          setError("Enter a time in seconds, like 1.84");
-        }
-      }}
-    >
-      <div className="flex gap-2">
-        <input
-          value={text}
-          onChange={(e) => setText(e.target.value)}
-          inputMode="decimal"
-          placeholder="Add a time, e.g. 1.84"
-          aria-label="Add a time in seconds"
-          className="min-h-11 min-w-0 flex-1 rounded-xl border border-token bg-surface px-3 text-base text-token placeholder:text-token-muted focus:border-token-strong focus:outline-none"
-        />
-        <button type="submit" className="btn-neutral min-h-11 px-4 text-sm [touch-action:manipulation]">
-          Add
-        </button>
-      </div>
-      {error && <p className="text-xs text-[var(--kid-worse)]">{error}</p>}
-    </form>
   );
 }
