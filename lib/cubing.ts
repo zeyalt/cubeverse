@@ -1,5 +1,4 @@
 export type Penalty = "none" | "plus2" | "dnf" | "dns";
-export type EventFormat = "ao5" | "mo3" | "bo3" | "bo1";
 
 export const DNF = -1 as const;
 

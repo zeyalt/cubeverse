@@ -76,5 +76,5 @@ export function isWellFormed(facelets: string): boolean {
   const counts = new Map<string, number>();
   for (const letter of facelets) counts.set(letter, (counts.get(letter) ?? 0) + 1);
   if (KOCIEMBA_FACES.some((face) => counts.get(face) !== 9)) return false;
-  return KOCIEMBA_FACES.every((face, i) => facelets[i * 9 + 4] === SOLVED[i * 9 + 4]);
+  return KOCIEMBA_FACES.every((_, i) => facelets[i * 9 + 4] === SOLVED[i * 9 + 4]);
 }

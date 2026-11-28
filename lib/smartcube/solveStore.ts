@@ -200,10 +200,3 @@ export async function removeSolve(id: string): Promise<void> {
     set({ solves: [...state.solves, target].sort(byNewest) });
   }
 }
-
-/** Test seam, and used when switching cuber. */
-export function resetSolveStore(): void {
-  key = null;
-  state = EMPTY;
-  emit();
-}

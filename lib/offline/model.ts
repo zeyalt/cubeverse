@@ -35,14 +35,6 @@ export interface PendingMutation<T = unknown> {
   leaseUntil?: number;
 }
 
-export interface SyncCursor {
-  key: string;
-  scope: string;
-  collection: string;
-  cursor: string | null;
-  updatedAt: string;
-}
-
 export type NewMutation<T> = Pick<
   PendingMutation<T>,
   "scope" | "entityType" | "operation" | "payload"
@@ -59,10 +51,6 @@ export const RETRY_MAX_MS = 15 * 60_000;
 
 export function entityKey(scope: string, entityType: string, entityId: string): string {
   return `${encodeURIComponent(scope)}:${encodeURIComponent(entityType)}:${encodeURIComponent(entityId)}`;
-}
-
-export function cursorKey(scope: string, collection: string): string {
-  return `${encodeURIComponent(scope)}:${encodeURIComponent(collection)}`;
 }
 
 export function retryDelayMs(

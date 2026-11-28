@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
   createPendingMutation,
-  cursorKey,
   entityKey,
   errorMessage,
   retryDelayMs,
@@ -73,7 +72,6 @@ describe("offline retry policy", () => {
 describe("offline keys and errors", () => {
   it("escapes compound key segments", () => {
     expect(entityKey("team:a", "solve/list", "1 2")).toBe("team%3Aa:solve%2Flist:1%202");
-    expect(cursorKey("team:a", "solve/list")).toBe("team%3Aa:solve%2Flist");
   });
 
   it("normalizes non-Error failures", () => {

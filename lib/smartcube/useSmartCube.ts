@@ -246,10 +246,6 @@ export function recalibrateOrientation(): void {
   setState({ calibration: state.calibration + 1 });
 }
 
-export function resetMoveCount(): void {
-  setState({ moveCount: 0, lastMove: null });
-}
-
 const subscribe = (listener: () => void) => {
   listeners.add(listener);
   return () => {

@@ -566,4 +566,3 @@ export function KidCompetitionDetail({
   );
 }
 
-import React from "react";

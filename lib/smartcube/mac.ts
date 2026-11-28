@@ -50,11 +50,3 @@ export function recallMac(device: Pick<BluetoothDevice, "id" | "name">): string 
   return null;
 }
 
-export function forgetMacs(): void {
-  if (typeof window === "undefined") return;
-  try {
-    window.localStorage.removeItem(STORAGE_KEY);
-  } catch {
-    // Nothing to do; a failed clear is not worth surfacing.
-  }
-}

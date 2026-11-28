@@ -8,8 +8,6 @@
  * and that test imports them from here so the two can never drift apart.
  */
 
-import { KOCIEMBA_FACES, type FaceLetter } from "./facelets";
-
 /** Facelet indices of each corner slot, in the order given by CORNER_COLOR. */
 export const CORNER_FACELET = [
   [8, 9, 20],
@@ -65,9 +63,6 @@ export const EDGE_COLOR = [
   ["B", "L"],
   ["B", "R"],
 ] as const;
-
-export const CORNER_NAMES = CORNER_COLOR.map((c) => c.join("")) as readonly string[];
-export const EDGE_NAMES = EDGE_COLOR.map((c) => c.join("")) as readonly string[];
 
 /**
  * Which piece occupies each slot, and its twist.
@@ -125,10 +120,6 @@ export function toCubies(facelets: string): CubieState {
 
   return { cp, co, ep, eo };
 }
-
-/** The centre sticker of each face, which fixes the cube's orientation. */
-export const centreOf = (facelets: string, face: FaceLetter): string =>
-  facelets[KOCIEMBA_FACES.indexOf(face) * 9 + 4];
 
 /** True when the piece in `slot` is both home and untwisted. */
 export const cornerSolved = (s: CubieState, slot: number) => s.cp[slot] === slot && s.co[slot] === 0;
