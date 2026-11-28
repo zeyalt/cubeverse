@@ -18,11 +18,13 @@ const TABS: Array<{
   short?: string;
   icon: typeof Timer;
   requiresBluetooth?: boolean;
+  /** Left out of the bar for now; `?tab=` still reaches it. */
+  hidden?: boolean;
 }> = [
   { id: "practice" as const, label: "Practice", icon: Timer },
   { id: "competitions" as const, label: "Competitions", short: "Comps", icon: Trophy },
   { id: "analytics" as const, label: "Analytics", icon: BarChart2 },
-  { id: "badges" as const, label: "Badges", icon: Star },
+  { id: "badges" as const, label: "Badges", icon: Star, hidden: true },
   { id: "trainer" as const, label: "Trainer", icon: Dumbbell },
   { id: "smart" as const, label: "Smart", icon: Bluetooth, requiresBluetooth: true },
 ];
@@ -39,7 +41,9 @@ export function KidBottomNav({ activeTab, onSwitch }: KidBottomNavProps) {
   // Web Bluetooth is Chrome/Edge on desktop and Android only. A permanently dead sixth tab on an
   // iPhone is worse than no tab, so it only appears where it can actually work — `?tab=smart`
   // still reaches the tab's own explanation.
-  const tabs = TABS.filter((tab) => !tab.requiresBluetooth || bluetoothReady || tab.id === activeTab);
+  const tabs = TABS.filter(
+    (tab) => !tab.hidden && (!tab.requiresBluetooth || bluetoothReady || tab.id === activeTab),
+  );
 
   return (
     <nav
