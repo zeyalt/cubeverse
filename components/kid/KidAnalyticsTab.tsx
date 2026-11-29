@@ -22,16 +22,16 @@ const PracticeHeatmap = lazy(() =>
   import("@/components/analytics/PracticeHeatmap").then((mod) => ({ default: mod.PracticeHeatmap }))
 );
 const SolvesOverTime = lazy(() =>
-  import("@/components/analytics/SolvesOverTime").then((mod) => ({ default: mod.SolvesOverTime }))
+  import("@/components/charts").then((mod) => ({ default: mod.SolvesOverTime }))
 );
 const SolveDistribution = lazy(() =>
-  import("@/components/analytics/SolveDistribution").then((mod) => ({ default: mod.SolveDistribution }))
+  import("@/components/charts").then((mod) => ({ default: mod.SolveDistribution }))
 );
 const PbStaircase = lazy(() =>
-  import("@/components/analytics/PbStaircase").then((mod) => ({ default: mod.PbStaircase }))
+  import("@/components/charts").then((mod) => ({ default: mod.PbStaircase }))
 );
 const CompetitorBenchmark = lazy(() =>
-  import("@/components/analytics/CompetitorBenchmark").then((mod) => ({ default: mod.CompetitorBenchmark }))
+  import("@/components/charts").then((mod) => ({ default: mod.CompetitorBenchmark }))
 );
 
 function DeferredChart({ children, height }: { children: ReactNode; height: number }) {

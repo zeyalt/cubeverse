@@ -15,6 +15,7 @@ import { Segmented } from "@/components/smartcube/Segmented";
 import { DNF, formatCs } from "@/lib/cubing";
 import { chartColors } from "@/lib/chartTheme";
 import { useTheme, type Theme } from "@/lib/useTheme";
+import { drillMark } from "./drillMark";
 import {
   dayLabel,
   inRange,
@@ -27,14 +28,6 @@ import {
   type DrillSolve,
 } from "@/lib/trainer/drills";
 
-
-/** Each drill's line colour, readable on the theme's background (the sticker colours aren't, on dark). */
-const MARK: Record<Theme, Record<DrillId, string>> = {
-  dark: { cross: "#5B9BFF", f2l: "#2FD07A", xf2l: "#3FD2CF", pll: "#FF5A72", ll: "#FFD500" },
-  light: { cross: "#0051BA", f2l: "#00843D", xf2l: "#00757A", pll: "#C41E3A", ll: "#A88600" },
-};
-
-export const drillMark = (theme: Theme, drill: DrillId) => MARK[theme][drill];
 
 function remembered<T extends string>(key: string, allowed: readonly T[], fallback: T): T {
   try {

@@ -23,7 +23,7 @@ import {
   type DrillSession,
   type DrillSolve,
 } from "@/lib/trainer/drills";
-import { drillMark } from "./DrillProgress";
+import { drillMark } from "./drillMark";
 import { DrillSticker } from "./DrillSticker";
 
 const show = (cs: number | null) => (cs === null || cs === DNF ? "–" : formatCs(cs));

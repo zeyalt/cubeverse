@@ -36,11 +36,11 @@ import { isWebBluetoothSupported, unsupportedMessage, unsupportedReason } from "
  * (recharts) only when History or Insights is opened, so the timer itself stays light.
  */
 const HistoryView = dynamic(
-  () => import("@/components/smartcube/HistoryView").then((m) => m.HistoryView),
+  () => import("@/components/charts").then((m) => m.HistoryView),
   { ssr: false, loading: () => <TabLoading /> }
 );
 const InsightsView = dynamic(
-  () => import("@/components/smartcube/InsightsView").then((m) => m.InsightsView),
+  () => import("@/components/charts").then((m) => m.InsightsView),
   { ssr: false, loading: () => <TabLoading /> }
 );
 

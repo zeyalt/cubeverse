@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Shuffle, Trash2 } from "lucide-react";
 import { TimerDisplay, type TimerDisplayHandle } from "@/components/kid/TimerDisplay";
@@ -27,7 +28,6 @@ import {
   type DrillId,
   type DrillSolve,
 } from "@/lib/trainer/drills";
-import { DrillProgress } from "./DrillProgress";
 import { DrillHistory } from "./DrillHistory";
 import { DrillSticker } from "./DrillSticker";
 
@@ -41,6 +41,11 @@ function rememberedDrill(): DrillId {
     return "cross";
   }
 }
+
+// The chart arrives after the timer, so a drill can start without waiting for the chart library.
+const DrillProgress = dynamic(() => import("@/components/charts").then((m) => m.DrillProgress), {
+  loading: () => <div className="surface mt-6 min-h-72" aria-hidden />,
+});
 
 /** 3x3 / OH drills: pick a drill, time it, and watch it improve. */
 export function DrillTrainer({ cuberId, eventId }: { cuberId: string; eventId: DrillEvent }) {
